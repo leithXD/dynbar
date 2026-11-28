@@ -8,11 +8,21 @@ Item {
     id: root
 
     required property string icon
+    property string visibleIcon
     property string color: "white"
     property int padding: 20
+    property bool init: true
 
     signal clicked()
 
+    onIconChanged: {
+        if (init) {
+            visibleIcon = icon;
+            init = false;
+            return ;
+        }
+        switchIcons.restart();
+    }
     implicitWidth: padding + materialIcon.width
     implicitHeight: 30
 
@@ -27,7 +37,7 @@ Item {
             id: materialIcon
 
             anchors.centerIn: parent
-            name: root.icon
+            name: root.visibleIcon
             color: root.color
             size: 20
         }
@@ -35,6 +45,51 @@ Item {
         MouseArea {
             anchors.fill: parent
             onClicked: root.clicked()
+        }
+
+    }
+
+    SequentialAnimation {
+        id: switchIcons
+
+        ParallelAnimation {
+            NumberAnimation {
+                target: materialIcon
+                properties: "scale"
+                to: 0.6
+                duration: 300
+            }
+
+            NumberAnimation {
+                target: materialIcon
+                properties: "opacity"
+                to: 0
+                duration: 300
+            }
+
+        }
+
+        ScriptAction {
+            script: {
+                root.visibleIcon = root.icon;
+            }
+        }
+
+        ParallelAnimation {
+            NumberAnimation {
+                target: materialIcon
+                properties: "scale"
+                to: 1
+                duration: 300
+            }
+
+            NumberAnimation {
+                target: materialIcon
+                properties: "opacity"
+                to: 1
+                duration: 300
+            }
+
         }
 
     }

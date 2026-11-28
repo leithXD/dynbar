@@ -169,31 +169,16 @@ RowLayout {
 
         id: wifi
 
-        readonly property bool wanted: ConnectionService.wifiConnected
-        property real slot: wanted && item ? item.implicitWidth : 0
-
-        active: wanted || slot > 0.5
-        visible: active
+        active: true
         Layout.preferredHeight: 30
-        Layout.preferredWidth: Math.max(0, slot)
+        Layout.preferredWidth: item.implicitWidth
 
         sourceComponent: IconChip {
-            icon: "wifi"
+            icon: ConnectionService.wifiConnected ? "wifi" : "wifi_off"
             color: Colors.md3.on_surface
-            opacity: wanted ? 1 : 0
-            scale: wanted ? 1 : 0.1
             onClicked: {
+                ConnectionService.toggleWifi();
             }
-
-            Anim on scale {
-            }
-
-            Anim on opacity {
-            }
-
-        }
-
-        Anim on slot {
         }
 
     }
