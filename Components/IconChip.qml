@@ -58,6 +58,7 @@ Item {
                 properties: "scale"
                 to: 0.6
                 duration: 300
+                easing.type: Easing.InOutCubic
             }
 
             NumberAnimation {
@@ -65,6 +66,7 @@ Item {
                 properties: "opacity"
                 to: 0
                 duration: 300
+                easing.type: Easing.InOutCubic
             }
 
         }
@@ -81,6 +83,7 @@ Item {
                 properties: "scale"
                 to: 1
                 duration: 300
+                easing.type: Easing.InOutCubic
             }
 
             NumberAnimation {
@@ -88,6 +91,7 @@ Item {
                 properties: "opacity"
                 to: 1
                 duration: 300
+                easing.type: Easing.InOutCubic
             }
 
         }
