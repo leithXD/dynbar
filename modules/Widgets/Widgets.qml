@@ -64,7 +64,7 @@ Variants {
             }
 
             Loader {
-                property bool wanted: MediaplayerService.isPlaying && pill.noWindows
+                property bool wanted: MediaplayerService.isPlaying && pill?.noWindows
 
                 opacity: wanted ? 1 : 0.5
                 active: opacity !== 0.5

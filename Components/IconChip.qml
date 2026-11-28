@@ -57,7 +57,7 @@ Item {
                 target: materialIcon
                 properties: "scale"
                 to: 0.6
-                duration: 300
+                duration: 200
                 easing.type: Easing.InOutCubic
             }
 
@@ -65,7 +65,7 @@ Item {
                 target: materialIcon
                 properties: "opacity"
                 to: 0
-                duration: 300
+                duration: 200
                 easing.type: Easing.InOutCubic
             }
 
@@ -82,7 +82,7 @@ Item {
                 target: materialIcon
                 properties: "scale"
                 to: 1
-                duration: 300
+                duration: 200
                 easing.type: Easing.InOutCubic
             }
 
@@ -90,7 +90,7 @@ Item {
                 target: materialIcon
                 properties: "opacity"
                 to: 1
-                duration: 300
+                duration: 200
                 easing.type: Easing.InOutCubic
             }
 
