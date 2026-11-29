@@ -57,4 +57,12 @@ ListView {
 
     }
 
+    Timer {
+        running: MediaplayerService.activePlayer?.isPlaying ?? false
+        interval: 200
+        triggeredOnStart: true
+        repeat: true
+        onTriggered: MediaplayerService.activePlayer?.positionChanged()
+    }
+
 }

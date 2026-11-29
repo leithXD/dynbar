@@ -198,6 +198,17 @@ Item {
 
             }
 
+            PageLoader {
+                id: networkSettings
+
+                page: container.page
+                index: 5
+
+                sourceComponent: NetworkSettings {
+                }
+
+            }
+
         }
 
     }

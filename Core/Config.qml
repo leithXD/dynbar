@@ -107,6 +107,9 @@ Singleton {
     }, {
         "title": "General",
         "desc": "General settings, i didnt know where to put"
+    }, {
+        "title": "Network",
+        "desc": "Configure your Network settings"
     }]
 
     function saveSettings() {

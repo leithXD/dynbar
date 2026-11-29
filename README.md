@@ -3,13 +3,16 @@ A dynamic desktop shell for Hyprland built with Quickshell. It is very much a wo
 
 https://github.com/user-attachments/assets/c5589a7f-047d-44f4-a7ae-62a31e672b53
 
-Requirements:
+#### Dependencies:
 
-skwd-wall-v2
-cava
-cliphist
-matugen
-mpd
-mpc
-mpd-mpris
-rescrobbled
+- skwd-wall-v2 (wallpapers wont work without that thell only show up for a second)
+- cava (equalizer wont work without that)
+- cliphist (clipboard wont work without)
+- matugen (material 3 color generation for the shell else itll fallback to standard colors)
+
+#### Optional but recommended:
+
+- mpd (Music background server)
+- mpc (mpd controller)
+- mpdris2-rs (mpd mpris bridge so the shell picks it up as a normal player)
+- rescrobbled (scrobbles mpris playback to listenbrainz or other places)

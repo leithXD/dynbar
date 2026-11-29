@@ -11,7 +11,11 @@ Item {
     property bool playing: MediaplayerService.isPlaying
     property int spacing: 5
     property bool dragging
-    property real progress: MediaplayerService.progress * root.width
+    property real progress: playerProgress * root.width
+    property real playerProgress: {
+        const active = MediaplayerService.activePlayer
+        return active?.length ? (active.position % active.length) / active.length : 0;
+    }
     property real dragProgress
 
     function boundaries(x) {
@@ -77,6 +81,14 @@ Item {
         onCanceled: {
             root.dragging = false;
         }
+    }
+
+    Timer {
+        running: MediaplayerService.activePlayer?.isPlaying ?? false
+        interval: 200
+        triggeredOnStart: true
+        repeat: true
+        onTriggered: MediaplayerService.activePlayer?.positionChanged()
     }
 
 }

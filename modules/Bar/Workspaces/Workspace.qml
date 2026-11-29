@@ -7,6 +7,7 @@ import qs.Components
 
 Rectangle {
     id: rect
+    // this needs a whole rewrite i dont understand shit could be done sooo much cleaner
     property var ws: Hyprland.workspaces.values.find(w => w.id === wsIdReal)
     property int currentBlockOffset: Math.floor((currentId - 1) / 5) * 5
     property int wsIdReal: currentBlockOffset + wsId
@@ -48,7 +49,17 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         onClicked: {
-            rect.ws.activate()
+            if (rect.ws) {
+                rect.ws.activate()
+            } else {
+                let diff = rect.wsIdReal - rect.currentId
+                const offset = diff >= 0 ? "+" + diff : diff 
+                Quickshell.execDetached([
+                    "hyprctl",
+                    "dispatch",
+                    "hl.dsp.focus({ workspace = \"" + offset + "\" })"
+                ]);
+            }
         }
     }
 }
