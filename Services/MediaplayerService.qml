@@ -23,6 +23,7 @@ Singleton {
     readonly property real length: activePlayer?.length ?? 0
     readonly property real progress: length > 0 ? position / length : 0
     readonly property string desktopEntry: activePlayer?.desktopEntry ?? ""
+    readonly property var players: Mpris.players.values
 
     // lyrics
     property var timestamps: []

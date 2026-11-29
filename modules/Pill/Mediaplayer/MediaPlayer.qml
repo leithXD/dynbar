@@ -249,4 +249,15 @@ Item {
 
     }
 
+    DropDown {
+        anchors.right: parent.right
+        anchors.rightMargin: 45
+        anchors.top: parent.top
+        anchors.topMargin: 35
+        width: 140
+        height: 35
+        currentState: "MPD"
+        model: ["Spotify", "Zen-Browser", "Discord"]
+    }
+
 }

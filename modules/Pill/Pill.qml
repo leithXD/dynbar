@@ -72,7 +72,7 @@ Scope {
                     anchors.topMargin: pillState.isFullscreen ? -50 : (pillState.activePill === "launcher" && Config.pill.floating ? (root.height / 2) - 100 - pillState.launcherCount * 30 : 6 - displacement)
                     property int displacement: Config.pill.floating ? 0 : 6
                     scale: pillArea.pressed ? 1.05 : 
-       (pillRect.hovered || pillState.componentHover) ? 1.02 : 1.0
+       (pillRect.hovered && !pillState.maximized) ? 1.02 : 1.0
                     color: Colors.surface(Colors.md3.surface)
                     clip: true
                     radius: pillState.activePill === "settings" ? 30 : 20
