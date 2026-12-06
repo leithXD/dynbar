@@ -250,6 +250,8 @@ Item {
     }
 
     DropDown {
+        property var players: MediaplayerService.players
+
         anchors.right: parent.right
         anchors.rightMargin: 45
         anchors.top: parent.top
@@ -258,6 +260,9 @@ Item {
         height: 35
         currentState: "MPD"
         model: ["Spotify", "Zen-Browser", "Discord"]
+        onUpdateValue: {
+            console.log("Update! " + currentState);
+        }
     }
 
 }

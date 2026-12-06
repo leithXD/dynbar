@@ -25,6 +25,19 @@ Singleton {
     readonly property string desktopEntry: activePlayer?.desktopEntry ?? ""
     readonly property var players: Mpris.players.values
 
+    readonly property string formattedLength: formatTime(length)
+    readonly property string formattedPosition: formatTime(position)
+
+    function formatTime(seconds) {
+        if (!seconds || seconds < 0 || isNaN(seconds))
+            return "0:00"
+
+        const totalSec = Math.floor(seconds)
+        const min = Math.floor(totalSec / 60)
+        const sec = totalSec % 60
+        return min + ":" + (sec < 10 ? "0" + sec : sec)
+    }
+
     // lyrics
     property var timestamps: []
     property var lines: []
@@ -104,6 +117,7 @@ Singleton {
             onStreamFinished: {
                 try {
                     const data = JSON.parse(this.text);
+                    console.log(data.instrumental)
                     root.parseLrcToArrays(data.syncedLyrics, data.duration);
                 } catch (e) {
                     console.warn("Lyrics JSON parse error:", e);

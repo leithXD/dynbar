@@ -91,4 +91,22 @@ Item {
         onTriggered: MediaplayerService.activePlayer?.positionChanged()
     }
 
+    Text {
+        text: MediaplayerService.formattedLength
+        anchors.right: parent.right
+        y: root.height + root.spacing
+        font: Typography.bodySmall
+        color: Colors.md3.inverse_on_surface
+        anchors.rightMargin: -10
+    }
+    Text {
+        text: root.dragging ? MediaplayerService.formatTime(root.dragProgress / root.width * MediaplayerService.length)  : MediaplayerService.formattedPosition
+        anchors.left: parent.left
+        y: root.height + root.spacing
+        font: Typography.bodySmall
+        color: Colors.md3.inverse_on_surface
+        anchors.leftMargin: -10
+    }
+
+
 }

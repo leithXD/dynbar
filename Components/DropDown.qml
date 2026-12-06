@@ -13,6 +13,8 @@ Item {
     required property string currentState
     required property var model
 
+    signal updateValue() // use this to change smth  after activate()
+
     function activate(i) {
         const current = model[i];
         model.splice(i, 1);
@@ -20,6 +22,7 @@ Item {
         currentState = current;
         opened = false;
         root.modelChanged();
+        root.updateValue();
     }
 
     states: [
@@ -64,71 +67,76 @@ Item {
         width: root.width
         color: Colors.md3.surface_container_high
 
-        Item {
-            width: root.width
-            height: root.maxHeight - root.spacing
+        Loader {
+            active: root.opened
 
-            ListView {
-                id: list
+            sourceComponent: Item {
+                width: root.width
+                height: root.maxHeight - root.spacing
 
-                anchors.fill: parent
-                anchors.margins: 5
-                model: root.model
-                spacing: 2
-                boundsBehavior: Flickable.StopAtBounds
-                acceptedButtons: Qt.NoButton
+                ListView {
+                    id: list
 
-                delegate: Rectangle {
-                    id: entry
+                    anchors.fill: parent
+                    anchors.margins: 5
+                    model: root.model
+                    spacing: 2
+                    boundsBehavior: Flickable.StopAtBounds
+                    acceptedButtons: Qt.NoButton
 
-                    property bool hovered
-                    required property var modelData
-                    required property var index
+                    delegate: Rectangle {
+                        id: entry
 
-                    width: list.width
-                    height: mainBox.height
-                    radius: 10
-                    color: Colors.md3.surface_container_high
-                    states: [
-                        State {
-                            name: "hovered"
-                            when: hovered
+                        property bool hovered
+                        required property var modelData
+                        required property var index
 
-                            PropertyChanges {
-                                target: entry
-                                color: Colors.md3.surface_container_highest
+                        width: list.width
+                        height: mainBox.height
+                        radius: 10
+                        color: Colors.md3.surface_container_high
+                        states: [
+                            State {
+                                name: "hovered"
+                                when: hovered
+
+                                PropertyChanges {
+                                    target: entry
+                                    color: Colors.md3.surface_container_highest
+                                }
+
+                            }
+                        ]
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: modelData
+                            color: Colors.md3.on_surface
+                            font: Typography.bodyMedium
+                        }
+
+                        MouseArea {
+                            id: entryArea
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onEntered: {
+                                hovered = true;
+                            }
+                            onExited: {
+                                hovered = false;
+                            }
+                            onClicked: {
+                                root.activate(index);
+                            }
+                        }
+
+                        Behavior on color {
+                            ColorAnimation {
+                                duration: 200
+                                easing.type: Easing.InOutCubic
                             }
 
-                        }
-                    ]
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: modelData
-                        color: Colors.md3.on_surface
-                        font: Typography.bodyMedium
-                    }
-
-                    MouseArea {
-                        id: entryArea
-
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onEntered: {
-                            hovered = true;
-                        }
-                        onExited: {
-                            hovered = false;
-                        }
-                        onClicked: {
-                            root.activate(index);
-                        }
-                    }
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: 200
-                            easing.type: Easing.InOutCubic
                         }
 
                     }
